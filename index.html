@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THEUS® — Matheus Menezes · Design Estratégico, Marca & Produto Digital</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0C',
+            surface: '#141418',
+            surfaceHover: '#1B1B21',
+            crisp: '#F5F5F7',
+            silver: '#9A9AA2',
+            muted: '#6E6E77',
+            lavender: '#C7B9FF',
+            limeBadge: '#C6F662',
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            'bento': '28px',
+          },
+          transitionTimingFunction: {
+            smooth: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #0A0A0C;
+      --bg-surface: #141418;
+      --text-crisp: #F5F5F7;
+      --text-silver: #9A9AA2;
+      --accent-lavender: #C7B9FF;
+      --accent-lime: #C6F662;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      background-color: var(--bg-obsidian);
+      color: var(--text-crisp);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hairline {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hairline-b {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hairline-t {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272F;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F4C;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans text-crisp bg-obsidian selection:bg-lavender/30 selection:text-crisp">
+
+  <!-- =========================================================
+       1. TOP NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-md hairline-b">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Left: Minimal Geometric Logo Mark + THEUS® -->
+      <a href="#" onclick="resetAllFilters(event)" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-8 h-8 rounded-full bg-surface hairline flex items-center justify-center group-hover:border-lavender/50 transition-colors">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="2.5" fill="#C7B9FF"/>
+            <path d="M8 1.5V4M8 12V14.5M1.5 8H4M12 8H14.5M3.4 3.4L5.2 5.2M10.8 10.8L12.6 12.6M12.6 3.4L10.8 5.2M5.2 10.8L3.4 12.6" stroke="#F5F5F7" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="font-display font-bold text-base sm:text-lg tracking-tight text-crisp">
+          THEUS<sup class="text-[10px] font-medium text-silver ml-0.5">®</sup>
+        </span>
+      </a>
+
+      <!-- Center: Clean Text Links -->
+      <nav aria-label="Navegação Principal" class="hidden md:flex items-center gap-7 text-sm text-silver">
+        <a href="#projetos" class="hover:text-crisp transition-colors">Projetos</a>
+        <a href="#sobre-mim" class="hover:text-crisp transition-colors">Sobre mim</a>
+        <button 
+          onclick="openWhatsApp()" 
+          class="hover:text-crisp transition-colors inline-flex items-center gap-1 cursor-pointer">
+          <span>Contato</span>
+          <span class="text-xs">↗</span>
+        </button>
+      </nav>
+
+      <!-- Right: Secondary Action + High-Contrast Pill CTA -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button 
+          onclick="openWhatsApp()" 
+          class="md:hidden px-3 py-2 rounded-full bg-surface hairline text-xs font-medium text-silver hover:text-crisp transition cursor-pointer">
+          Contato ↗
+        </button>
+
+        <a 
+          href="https://drive.google.com/drive/folders/1ZBp4bbzVHaF2xmC3aRcqGWj-OhleRsKo?usp=sharing" 
+          target="_blank" 
+          rel="noopener"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-silver hover:text-crisp transition-colors">
+          <span>Baixar Currículo</span>
+          <span class="text-xs">↗</span>
+        </a>
+
+        <button 
+          onclick="openWhatsApp()" 
+          class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-crisp text-obsidian hover:bg-white text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+          <span>Agendar Conversa</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. ASYMMETRIC SPLIT HERO SECTION
+  ========================================================== -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-10 sm:pb-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      
+      <!-- Left Column (60% -> 7 cols) -->
+      <div class="lg:col-span-7">
+        <h1 class="font-display font-semibold text-3xl sm:text-5xl lg:text-[54px] text-crisp tracking-[-0.03em] leading-[1.08]">
+          Prazer, eu sou o Matheus Menezes.
+        </h1>
+      </div>
+
+      <!-- Right Column (40% -> 5 cols) -->
+      <div class="lg:col-span-5 lg:pt-2 flex flex-col items-start">
+        <p class="text-sm sm:text-base text-silver leading-relaxed">
+          <strong class="text-crisp font-medium">Designer multidisciplinar sênior</strong>, formado e há mais de 10 anos ajudando empresas com soluções visuais e interativas estratégicas com foco em trazer resultados reais.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a 
+            href="#projetos" 
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-surface hover:bg-surfaceHover hairline text-xs sm:text-sm font-semibold text-crisp transition-all group">
+            <span>Ver Projetos Selecionados</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </a>
+
+          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface/60 hairline text-xs text-silver">
+            <span class="w-2 h-2 rounded-full bg-limeBadge"></span>
+            Disponível para projetos
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. PROJECTS SECTION WITH DYNAMIC CMS FILTER & SEARCH
+  ========================================================== -->
+  <section id="projetos" class="max-w-6xl mx-auto px-5 sm:px-8 pt-2 pb-20">
+    
+    <!-- Section Header + Live Search -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6">
+      <div>
+        <h2 class="font-display font-semibold text-2xl sm:text-3xl text-crisp tracking-[-0.02em]">
+          Projetos Selecionados
+        </h2>
+        <p class="text-xs sm:text-sm text-silver mt-1">
+          Clique em qualquer projeto para ver o desafio de negócio, a solução e os resultados.
+        </p>
+      </div>
+
+      <!-- Live Search Input -->
+      <div class="relative w-full md:w-80 shrink-0">
+        <svg class="w-4 h-4 text-silver absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input 
+          type="text" 
+          id="search-input" 
+          oninput="handleSearch(this.value)"
+          placeholder="Buscar por empresa, setor ou resultado..." 
+          class="w-full pl-10 pr-9 py-2.5 rounded-full bg-surface hairline text-xs sm:text-sm text-crisp placeholder:text-muted focus:outline-none focus:border-lavender/60 transition-colors"
+        />
+        <button 
+          id="clear-search-btn" 
+          onclick="clearSearch()" 
+          class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-silver hover:text-crisp text-xs p-1 cursor-pointer"
+          title="Limpar busca">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Pill-Shaped CMS Filter Tabs -->
+    <div class="sticky top-16 sm:top-20 z-30 bg-obsidian/92 backdrop-blur-md py-3.5 mb-8 border-y border-white/[0.08]">
+      <nav aria-label="Filtrar projetos por categoria" id="cms-filter-tabs" class="flex items-center md:flex-wrap gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <!-- Injected dynamically via JS -->
+      </nav>
+    </div>
+
+    <!-- 2-Column Rounded Bento Project Grid -->
+    <div id="projects-grid" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      <!-- Cards injected dynamically via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden py-20 px-6 text-center rounded-bento bg-surface hairline">
+      <p class="font-display font-semibold text-lg text-crisp mb-1.5">Nenhum projeto encontrado</p>
+      <p class="text-sm text-silver mb-6">Tente buscar por outro termo ou visualize todas as categorias.</p>
+      <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-full bg-crisp text-obsidian text-xs sm:text-sm font-semibold hover:bg-white transition cursor-pointer">
+        Mostrar todos os projetos
+      </button>
+    </div>
+
+  </section>
+
+  <!-- =========================================================
+       4. SOBRE MIM SECTION
+  ========================================================== -->
+  <section id="sobre-mim" class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-24">
+    <div class="pt-14 sm:pt-20 hairline-t grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      
+      <!-- Left Column: Photo Container -->
+      <div class="lg:col-span-5">
+        <div class="relative aspect-[4/5] w-full max-w-md mx-auto lg:mx-0 rounded-bento overflow-hidden bg-surface hairline">
+          <!-- Substitua o src abaixo pela URL ou arquivo da sua foto -->
+          <img 
+            src="Foto-de-perfil.png" 
+            alt="Foto de Matheus Menezes" 
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            class="w-full h-full object-cover"
+          />
+          <div style="display:flex;" class="w-full h-full flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-surface to-obsidian">
+            <div class="w-20 h-20 rounded-full bg-obsidian hairline flex items-center justify-center mb-4">
+              <span class="font-display font-bold text-2xl text-lavender">MM</span>
+            </div>
+            <p class="font-display font-medium text-sm text-crisp">Matheus Menezes</p>
+            <p class="text-xs text-muted mt-1 max-w-[220px]">Insira o link da sua foto no atributo <code class="text-silver">src</code> desta seção.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Title & Bio Text -->
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface hairline text-xs font-medium text-lavender">
+          Sobre mim
+        </span>
+
+        <h2 class="font-display font-semibold text-2xl sm:text-4xl text-crisp tracking-[-0.02em] leading-[1.15]">
+          Clareza estratégica para conectar negócios, produtos e pessoas.
+        </h2>
+
+        <div class="space-y-4 text-sm sm:text-base text-silver leading-relaxed">
+          <p>
+            Sou <strong class="text-crisp font-medium">Matheus Menezes</strong>, designer multidisciplinar de Recife, com mais de 10 anos de experiência liderando projetos de identidade visual, produtos digitais (UX/UI), edição e animação de vídeo, sinalização de espaços e apresentações executivas.
+          </p>
+          <p>
+            Meu foco é ajudar empresas de sucesso a alcançarem seus objetivos de negócio por meio do design, com soluções visuais e gráficas, funcionais e fáceis de entender — aprimorando a comunicação, reduzindo ruídos de usabilidade em sistemas e aplicativos e fortalecendo a percepção de valor da sua empresa.
+          </p>
+          <p>
+            Ao longo da minha trajetória, colaborei diretamente com diretores, fundadores, equipes de produto e instituições públicas e privadas, sempre unindo visão de negócio, organização de processo e entrega consistente.
+          </p>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center gap-3">
+          <button 
+            onclick="openWhatsApp()" 
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-crisp text-obsidian hover:bg-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <span>Chamar no WhatsApp</span>
+            <span>↗</span>
+          </button>
+
+          <a 
+            href="https://drive.google.com/drive/folders/1ZBp4bbzVHaF2xmC3aRcqGWj-OhleRsKo?usp=share_link" 
+            target="_blank" 
+            rel="noopener"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-surface hover:bg-surfaceHover hairline text-xs sm:text-sm font-medium text-crisp transition">
+            <span>Baixar currículo</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER (EXECUTIVE & MINIMAL)
+  ========================================================== -->
+  <footer class="hairline-t bg-obsidian">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-base text-crisp">THEUS<sup class="text-[10px] text-silver">®</sup></span>
+          <span class="text-muted">·</span>
+          <span class="text-sm text-silver">Matheus Menezes</span>
+        </div>
+        <p class="text-xs text-muted mt-1">
+          De Recife para o mundo!
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm text-silver">
+        <a href="#projetos" class="hover:text-crisp transition-colors">Projetos</a>
+        <a href="#sobre-mim" class="hover:text-crisp transition-colors">Sobre mim</a>
+        <button onclick="openWhatsApp()" class="hover:text-crisp transition-colors cursor-pointer">WhatsApp ↗</button>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="hover:text-crisp transition-colors">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       5. EDITORIAL SPLIT PROJECT VIEW (STICKY TEXT + SCROLLING GALLERY)
+  ========================================================== -->
+  <div id="project-page-view" class="hidden fixed inset-0 z-50 bg-obsidian overflow-y-auto">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        
+        <!-- Left Column: Sticky Narrative & Details -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-12 space-y-6">
+          <button 
+            onclick="closeCaseModal()" 
+            class="inline-flex items-center gap-2 text-xs sm:text-sm text-silver hover:text-crisp transition-colors cursor-pointer group">
+            <span class="group-hover:-translate-x-1 transition-transform">←</span>
+            <span>Voltar aos projetos</span>
+          </button>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-silver mb-3">
+              <span id="modal-category" class="px-3 py-1 rounded-full bg-surface hairline text-lavender font-medium">Marca & Identidade</span>
+              <span>·</span>
+              <span id="modal-year" class="tabular-nums">2026</span>
+            </div>
+            <h1 id="modal-title" class="font-display font-semibold text-3xl sm:text-4xl lg:text-[42px] text-crisp tracking-[-0.03em] leading-[1.1]">
+              Título do Projeto
+            </h1>
+          </div>
+
+          <!-- Editorial Body Paragraphs -->
+          <div class="space-y-4 text-sm sm:text-[15px] text-silver leading-relaxed">
+            <p id="modal-challenge">
+              Contexto e gargalo enfrentado pela empresa.
+            </p>
+            <p id="modal-solution">
+              Solução projetada com foco em clareza e conversão.
+            </p>
+          </div>
+
+          <!-- Deliverables -->
+          <div class="pt-4 hairline-t">
+            <ul id="modal-deliverables" class="space-y-1.5 text-xs sm:text-sm text-crisp/85">
+              <!-- Deliverables injected via JS -->
+            </ul>
+          </div>
+
+          <!-- Action CTA & Next/Prev Project -->
+          <div class="pt-4 hairline-t flex flex-wrap items-center justify-between gap-3">
+            <button 
+              onclick="inquireAboutCurrentProject()" 
+              class="px-5 py-2.5 rounded-full bg-crisp text-obsidian hover:bg-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Tenho interesse em algo similar →
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button onclick="navigateModalProject(-1)" title="Projeto anterior" class="w-9 h-9 rounded-full bg-surface hover:bg-surfaceHover hairline text-xs text-silver hover:text-crisp flex items-center justify-center transition cursor-pointer">
+                ←
+              </button>
+              <button onclick="navigateModalProject(1)" title="Próximo projeto" class="w-9 h-9 rounded-full bg-surface hover:bg-surfaceHover hairline text-xs text-silver hover:text-crisp flex items-center justify-center transition cursor-pointer">
+                →
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column: Vertically Scrolling Project Images -->
+        <main id="modal-gallery-stream" class="lg:col-span-7 space-y-6 sm:space-y-8 pb-12">
+          <!-- Stacked project boards injected via JS -->
+        </main>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. IMAGE LIGHTBOX (BLURRED BACKDROP + SIDE ARROWS)
+  ========================================================== -->
+  <div id="image-lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 z-[60] bg-obsidian/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-10">
+    <!-- Close Button -->
+    <button 
+      onclick="closeLightbox()" 
+      aria-label="Fechar ampliação"
+      class="absolute top-5 right-5 sm:top-8 sm:right-8 z-10 w-10 h-10 rounded-full bg-surface/90 hover:bg-surfaceHover hairline text-silver hover:text-crisp flex items-center justify-center text-sm transition cursor-pointer">
+      ✕
+    </button>
+
+    <!-- Counter Badge -->
+    <div id="lightbox-counter" class="absolute top-6 left-6 sm:top-9 sm:left-9 px-3.5 py-1.5 rounded-full bg-surface/90 hairline text-xs text-silver tabular-nums">
+      1 / 3
+    </div>
+
+    <!-- Previous Image Arrow -->
+    <button 
+      onclick="event.stopPropagation(); navigateLightbox(-1)" 
+      aria-label="Imagem anterior"
+      class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-surface/90 hover:bg-crisp hover:text-obsidian hairline text-crisp flex items-center justify-center text-base transition cursor-pointer shadow-lg">
+      ←
+    </button>
+
+    <!-- Enlarged Image Stage -->
+    <div onclick="event.stopPropagation()" id="lightbox-content" class="w-full max-w-6xl max-h-[88vh] rounded-bento overflow-auto bg-surface hairline shadow-2xl flex items-center justify-center">
+      <!-- Active slide injected via JS -->
+    </div>
+
+    <!-- Next Image Arrow -->
+    <button 
+      onclick="event.stopPropagation(); navigateLightbox(1)" 
+      aria-label="Próxima imagem"
+      class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-surface/90 hover:bg-crisp hover:text-obsidian hairline text-crisp flex items-center justify-center text-base transition cursor-pointer shadow-lg">
+      →
+    </button>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, CLEAN COVER CARDS & WHATSAPP REDIRECTS
+  ========================================================== -->
+  <script>
+    // Configure aqui o seu número de WhatsApp (apenas números com DDI + DDD)
+    const WHATSAPP_NUMBER = '5581999999999';
+
+    function openWhatsApp(customMessage) {
+      const text = customMessage || 'Olá Matheus, vi seu portfólio e gostaria de conversar.';
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function getYouTubeId(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+      return match ? match[1] : null;
+    }
+
+    // ---------------------------------------------------------
+    // 1. PORTFOLIO PROJECTS DATA (EXECUTIVE & JARGON-FREE)
+    // ---------------------------------------------------------
+    const INITIAL_PROJECTS = [
+      {
+        id: 'codrev-estudio-de-software',
+        title: 'CODREV - Estúdio de Softwares',
+        client: 'CODREV',
+        category: 'Marca & Identidade',
+        year: '2026',
+        kpi: '+38% Leads',
+        coverUrl: 'marca-e-identidade/codrev/codrev-02.png',
+        gallery: [
+          'https://vimeo.com/1250348090?fl=pl&fe=sh',
+          'marca-e-identidade/codrev/codrev-00.mp4',
+          'marca-e-identidade/codrev/codrev-02.png',
+          'marca-e-identidade/codrev/codrev-03.png',
+          'marca-e-identidade/codrev/codrev-04.mp4',
+          'marca-e-identidade/codrev/codrev-05.png',
+          'marca-e-identidade/codrev/codrev-12.png',
+          'https://vimeo.com/1250348091?fl=pl&fe=sh',
+          'marca-e-identidade/codrev/codrev-06.png',
+          'marca-e-identidade/codrev/codrev-07.png',
+          'marca-e-identidade/codrev/codrev-08.png'
+        ],
+        theme: 'realestate',
+        summary: 'Posicionamento visual e materiais comerciais que elevaram a taxa de agendamento de visitas.',
+        challenge: 'Todo mundo começa de algum lugar, e para muitos jovens, esse começo é justamente o trecho mais desafiador da jornada profissional. O Decola Juninho nasceu para mudar isso: um projeto criado por profissionais de RH que acreditam no potencial de quem está começando agora, mesmo sem experiência.',
+        solution: 'A resposta foi criar um estúdio de engenharia de software orientado a resultados, não uma fábrica de features. Com uma metodologia única onde cada projeto é gerenciado de maneira integral, alinhando problemas, objetivos, estrutura da empresa e usuários finais. O foco é ir além de resolver o problema, é projetar pensando no futuro! Nesse projeto buscamos condensar esse posicionamento em uma identidade visual moderna e vibrante, sempre remetendo a tecnologia e solidez.',
+        deliverables: [
+          'Marca e posicionamento visual',
+          'Identidade visual e signage',
+          'Interfaces para aplicativos, sistemas, sites e landing pages',
+          'Animações e edição de vídeos institucionais'
+        ]
+      },
+      {
+        id: 'decola-juninho',
+        title: 'Decola Juninho - O start na sua carreira tech',
+        client: 'Vértice Soluções Financeiras · Tecnologia',
+        category: 'Marca & Identidade',
+        year: '2025',
+        kpi: '-38% Suporte',
+        coverUrl: 'marca-e-identidade/decola-juninho/Decola-Juninho-.psd12.png',
+        gallery: ['marca-e-identidade/decola-juninho/Decola-Juninho-.psd01.png',
+                  'marca-e-identidade/decola-juninho/Decola-Juninho-.psd04.png',
+                  'marca-e-identidade/decola-juninho/Decola-Juninho-.psd05.png',
+                  'marca-e-identidade/decola-juninho/Decola-Juninho-.psd06.png',
+                  'marca-e-identidade/decola-juninho/Decola-Juninho-.psd07.png',
+                  'marca-e-identidade/decola-juninho/Decola-Juninho-.psd08.png',
+                  'marca-e-identidade/decola-juninho/Decola-Juninho-.psd09.png',
+                  'marca-e-identidade/decola-juninho/Decola-Juninho-.psd10.png',
+                  'marca-e-identidade/decola-juninho/Decola-Juninho-.psd11.png',
+                  'marca-e-identidade/decola-juninho/Decola-Juninho-.psd12.png'
+        ],
+        theme: 'digital',
+        summary: 'Redesign da área do cliente que reduziu em 38% os chamados técnicos e acelerou pagamentos.',
+        challenge: 'Todo mundo começa de algum lugar, e para muitos jovens, esse começo é justamente o trecho mais desafiador da jornada profissional. O Decola Juninho nasceu para mudar isso: um projeto criado por profissionais de RH que acreditam no potencial de quem está começando agora, mesmo sem experiência.',
+        solution: 'Somos ponte entre talentos em formação e as primeiras oportunidades no universo tech, design, UX/UI e inovação. Mais do que divulgar vagas, criamos um espaço onde jovens se sintam vistos, preparados e pertencentes. Aqui, não pedimos um currículo cheio. Pedimos vontade de aprender, crescer e transformar. Porque ninguém vira sênior sem antes ser um Juninho, e toda jornada precisa de um primeiro impulso.',
+        deliverables: [
+          'Marca e posicionamento visual',
+          'Identidade visual e signage',
+          'Interfaces para aplicativos, sistemas, sites e landing pages'
+        ]
+      },
+      {
+        id: 'flame-burguer',
+        title: 'Flame Burguer - Queimando a sua fome!',
+        client: 'Equipamento Cultural & Turístico · Recife',
+        category: 'Marca & Identidade',
+        year: '2024',
+        kpi: '12.000+ visitantes/mês',
+        coverUrl: 'marca-e-identidade/flame-burger/Flame-Burguer-01.png',
+        gallery: ['marca-e-identidade/flame-burger/Flame-Burguer-01.png',
+                  'marca-e-identidade/flame-burger/Flame-Burguer-02.png',
+                  'marca-e-identidade/flame-burger/Flame-Burguer-03.png',
+                  'marca-e-identidade/flame-burger/Flame-Burguer-04.png',
+                  'marca-e-identidade/flame-burger/Flame-Burguer-05.png',
+                  'marca-e-identidade/flame-burger/Flame-Burguer-06.png',
+                  'marca-e-identidade/flame-burger/Flame-Burguer-07.png',
+                  'marca-e-identidade/flame-burger/Flame-Burguer-08.png',
+                  'marca-e-identidade/flame-burger/Flame-Burguer-09.png',
+                  'marca-e-identidade/flame-burger/Flame-Burguer-10.png'
+        ],
+        theme: 'signage',
+        summary: 'Sistema de orientação física que facilita a circulação de turistas nacionais e estrangeiros.',
+        challenge: 'Criada do zero para ser disruptiva, a marca nasceu do desejo de provocar o paladar e desafiar o segmento, com lanches únicos, molhos viciantes e uma identidade visual que não passa despercebida. Do nome ao slogan: “queimando a sua fome”, tudo foi pensado para romper padrões e criar uma marca que não tenta agradar todo mundo, mas atrair amantes ousados da gastronomia de verdade!',
+        solution: 'O símbolo da marca é direto como seu posicionamento: um hambúrguer em chamas. Com traços minimalistas e expressivos, a identidade visual foi construída para refletir a essência da Flame: moderna, agressiva e cheia de personalidade. A paleta combina tons intensos de vermelho, preto e cinza, evocando carne suculenta, brasa viva e atitude. Cada detalhe da comunicação foi pensado para provocar, entreter e afirmar posição — desde as embalagens com frases ácidas até os brindes com piadas internas que só os verdadeiros flame lovers entendem. A marca não se limita ao balcão: ela invade redes sociais, memes, camisetas e até a conversa do grupo de amigos.',
+        deliverables: [
+          'Marca e posicionamento visual',
+          'Identidade visual e signage',
+          'Cardápio físico e digital',
+          'Criação de materiais promocionais e brindes',
+        ]
+      },
+      {
+        id: 'larissa-maia-biomedicina-estetica',
+        title: 'Dra Larissa Maia - Biomedicina Estética',
+        client: 'Grupo Solar Nordeste · Energia Renovável',
+        category: 'Marca & Identidade',
+        year: '2026',
+        kpi: '+28% Fechamentos B2B',
+        coverUrl: 'marca-e-identidade/larissa-maia/larissa-maia-00.png',
+        gallery: ['marca-e-identidade/larissa-maia/larissa-maia-00.png',
+                  'marca-e-identidade/larissa-maia/larissa-maia-01.png',
+                  'marca-e-identidade/larissa-maia/larissa-maia-02.png',
+                  'marca-e-identidade/larissa-maia/larissa-maia-03.png',
+                  'marca-e-identidade/larissa-maia/larissa-maia-05.png',
+                  'marca-e-identidade/larissa-maia/larissa-maia-06.png',
+                  'marca-e-identidade/larissa-maia/larissa-maia-07.png',
+                  'marca-e-identidade/larissa-maia/larissa-maia-08.png',
+                  'marca-e-identidade/larissa-maia/larissa-maia-09.png',
+                  'marca-e-identidade/larissa-maia/larissa-maia-10.png',
+                  'marca-e-identidade/larissa-maia/larissa-maia-11.png'
+        ],
+        theme: 'corporate',
+        summary: 'Estruturação visual de apresentações comerciais e relatório anual para investidores.',
+        challenge: 'Larissa Maia é biomédica esteta e dedica seu trabalho ao cuidado de mulheres maduras. Sua abordagem une ciência, escuta e planejamento em jornadas personalizadas que respeitam a história e o tempo de cada paciente. Em um mercado marcado por procedimentos isolados e promessas imediatas, o desafio era expressar uma visão de cuidado completo, contínuo e individual. Sob o conceito “Estética que começa por você”, desenvolvemos uma identidade que combina sofisticação e acolhimento, trazendo uma tipografia elegante, formas fluidas e tons quentes que acolhem e aconchegam seu público-alvo.',
+        solution: 'Uma marca que traduz atenção individual em cada ponto de contato. Da comunicação aos ambientes, o projeto aproxima autoridade profissional e sensibilidade, apresentando a estética como uma jornada de cuidado construída em torno de cada mulher.',
+        deliverables: [
+          'Marca e posicionamento visual e verbal',
+          'Identidade visual e signage',
+          'Materiais para papelaria e impressos',
+          'Consultoria de Service Design e experiência do paciente'
+        ]
+      },
+      {
+        id: 'nordicos-em-brasa',
+        title: 'Nórdicos em Brasa - Churrasco Nórdico',
+        client: 'Grupo Integra · Saúde & Bem-estar',
+        category: 'Marca & Identidade',
+        year: '2026',
+        kpi: '4 Unidades Unificadas',
+        coverUrl: 'marca-e-identidade/nordicos-em-brasa/nordicos-em-brasa-04.png',
+        gallery: ['marca-e-identidade/nordicos-em-brasa/nordicos-em-brasa-00.png',
+                  'marca-e-identidade/nordicos-em-brasa/nordicos-em-brasa-01.png',
+                  'marca-e-identidade/nordicos-em-brasa/nordicos-em-brasa-02.png',
+                  'marca-e-identidade/nordicos-em-brasa/nordicos-em-brasa-03.png',
+                  'marca-e-identidade/nordicos-em-brasa/nordicos-em-brasa-04.png',
+                  'marca-e-identidade/nordicos-em-brasa/nordicos-em-brasa-05.png',
+                  'marca-e-identidade/nordicos-em-brasa/nordicos-em-brasa-06.png'
+        ],
+        theme: 'brandbook',
+        summary: 'Modernização da marca e padronização do atendimento presencial e digital em 4 clínicas.',
+        challenge: 'Carne de verdade, para quem tem a fome de um viking e feita por quem entende de ancestralidade. O Nórdicos em Brasa é uma churrascaria temática criada para ir além da gastronomia, oferecendo uma experiência imersiva inspirada na cultura nórdica. Cada detalhe desde a caneca de cerveja até o cardápio, foi pensado para transportar o público para uma verdadeira taverna viking.',
+        solution: 'Mais do que uma refeição, a marca transforma o cliente em parte da narrativa, reforçando conexão, identidade e memorabilidade. A nova identidade visual combina elementos rústicos e modernos, com tipografia robusta, cores terrosas e ícones que remetem à tradição nórdica. A padronização de materiais e sinalização garante consistência em todas as unidades, fortalecendo a presença da marca e a experiência do cliente.',
+        deliverables: [
+          'Marca e posicionamento visual e verbal',
+          'Identidade visual e signage',
+          'Materiais para papelaria e impressos'
+        ]
+      },
+      {
+        id: 'tainah-marques-nutrologa',
+        title: 'Dra Tainah Marques - Nutrologia Integrativa',
+        client: 'Metalúrgica Atlântico · Indústria',
+        category: 'Marca & Identidade',
+        year: '2024',
+        kpi: '-45% tempo de cotação',
+        coverUrl: 'marca-e-identidade/tainah-marques/dra-tainah-07.png',
+        gallery: ['marca-e-identidade/tainah-marques/dra-tainah-02.png',
+                  'marca-e-identidade/tainah-marques/dra-tainah-01.png',
+                  'marca-e-identidade/tainah-marques/dra-tainah-06.png',
+                  'marca-e-identidade/tainah-marques/dra-tainah-07.png',
+                  'marca-e-identidade/tainah-marques/dra-tainah-03.png',
+                  'marca-e-identidade/tainah-marques/dra-tainah-04.png',
+                  'marca-e-identidade/tainah-marques/dra-tainah-05.png',
+                  'marca-e-identidade/tainah-marques/dra-tainah-08.png',
+                  'marca-e-identidade/tainah-marques/dra-tainah-00.png'
+        ],
+        theme: 'mobile',
+        summary: 'Site institucional e catálogo técnico filtrável que acelerou pedidos de orçamento industrial.',
+        challenge: 'Uma rebeldia carinhosa Durante anos, o emagrecimento foi sinônimo de sacrifício, pressa e padrões inalcançáveis. Em meio a esse cenário, a Dra. Tainah Marques escolheu trilhar um caminho diferente. Escolheu se rebelar contra o padrões do seu nicho e ir por um caminho mais gentil, consciente e humano. Tudo começou com a vontade de cuidar de verdade. De olhar cada paciente nos olhos, entender suas histórias, suas rotinas, suas dores e desejos. Porque ela sabia que transformar um corpo vai muito além da balança. É sobre devolver autoestima, disposição, alegria de viver. É sobre resgatar a mulher que, por trás de tantas responsabilidades, quer se reencontrar.',
+        solution: 'Foi com esse propósito que nasceu sua marca: uma extensão do seu jeito de cuidar. Nesse projeto traduzimos tudo o que a Dra. Tainah acredita: acolhimento, saúde integral, beleza que começa dentro. Hoje, ela segue ajudando mulheres reais a redescobrirem sua melhor versão, com leveza, confiança e uma nova forma de enxergar o próprio corpo: como casa, como templo, como fonte de vida.',
+        deliverables: [
+          'Marca e posicionamento visual e verbal',
+          'Identidade visual e signage',
+          'Materiais para papelaria e impressos',
+          'Consultoria de Service Design e experiência do paciente'
+        ]
+      },
+      {
+        id: 'we-be-tech-marketing',
+        title: 'We Be - Tech Marketing',
+        client: 'Rede Hospitalar · Saúde',
+        category: 'Marca & Identidade',
+        year: '2026',
+        kpi: '-30% atrasos em exames',
+        coverUrl: 'marca-e-identidade/webe-tech-marketing/webe-tech-marketing-01.png',
+        gallery: ['marca-e-identidade/webe-tech-marketing/webe-tech-marketing-00.png',
+                  'marca-e-identidade/webe-tech-marketing/webe-tech-marketing-01.png',
+                  'marca-e-identidade/webe-tech-marketing/webe-tech-marketing-02.png',
+                  'marca-e-identidade/webe-tech-marketing/webe-tech-marketing-03.png',
+                  'marca-e-identidade/webe-tech-marketing/webe-tech-marketing-04.png',
+                  'marca-e-identidade/webe-tech-marketing/webe-tech-marketing-05.png',
+                  'marca-e-identidade/webe-tech-marketing/webe-tech-marketing-06.png',
+                  'marca-e-identidade/webe-tech-marketing/webe-tech-marketing-07.png'
+        ],
+        theme: 'signage',
+        summary: 'Sinalização interna por cores e setores que reduziu filas de informação e atrasos.',
+        challenge: 'Pacientes e acompanhantes frequentemente se perdiam entre alas de exames, consultórios e emergência, sobrecarregando a recepção.',
+        solution: 'Implantamos uma navegação intuitiva por faixas de cor por andar, numeração destacada de salas e painéis direcionais nos pontos de escolha.',
+        deliverables: [
+          'Marca e posicionamento visual',
+          'Identidade visual e signage',
+          'Materiais para papelaria e impressos',
+        ]
+      },
+      {
+        id: 'motion-desafio-viking',
+        title: 'Desafio Viking - Nórdicos em Brasa',
+        client: 'Nórdicos em Brasa · Gastronomia',
+        category: 'Motion Design & Vídeo',
+        year: '2026',
+        kpi: '2x mais engajamento',
+        coverUrl: 'https://youtube.com/shorts/H6vvXY5c8OQ?feature=share',
+        gallery: ['https://youtube.com/shorts/H6vvXY5c8OQ?feature=share'],
+        theme: 'corporate',
+        summary: 'Desafio viking com foco em engajar os clientes do Nórdicos em Brasa.',
+        challenge: '',
+        solution: '',
+        deliverables: [
+          'Roteiro visual e animação com foco em engajamento',
+          'Geração de imagens, vídeos, trilha e efeitos sonoros'
+        ]
+      },
+      {
+        id: 'virada-servicenow',
+        title: 'Lançamento Virada ServiceNow',
+        client: 'LogiTrack Sistemas · Logística',
+        category: 'Motion Design & Vídeo',
+        year: '2026',
+        kpi: '2x mais reuniões agendadas',
+        coverUrl: 'https://youtu.be/X5alLMwEemo?si=GubgTYOP6kyJW1xW',
+        gallery: ['https://youtu.be/X5alLMwEemo?si=GubgTYOP6kyJW1xW'],
+        theme: 'corporate',
+        summary: 'Vídeo explicativo de lançamento do Bootcamp Virada ServiceNow',
+        challenge: 'Vídeo explicativo de lançamento do Bootcamp Virada ServiceNow',
+        solution: '',
+        deliverables: [
+          'Roteiro visual e animação explicativa',
+          'Narração com ênfase em clareza e objetividade',
+          'Ilustrações didáticas do fluxo logístico',
+        ]
+      },
+      {
+        id: 'giro-mc4',
+        title: 'Abertura Giro MC4',
+        client: 'LogiTrack Sistemas · Logística',
+        category: 'Motion Design & Vídeo',
+        year: '2026',
+        kpi: '2x mais reuniões agendadas',
+        coverUrl: 'https://youtu.be/m6fE4doI5n4?si=C7wR5aQCfJaZCOTO',
+        gallery: ['https://youtu.be/m6fE4doI5n4?si=C7wR5aQCfJaZCOTO'],
+        theme: 'corporate',
+        summary: 'Vídeo explicativo de lançamento do Bootcamp Virada ServiceNow',
+        challenge: 'Animação em motion design para abertura de apresentação de portfólio da empresa MC4.',
+        solution: '',
+        deliverables: [
+          'Roteiro visual e animação explicativa',
+          'Narração com ênfase em clareza e objetividade',
+          'Ilustrações didáticas do fluxo logístico',
+        ]
+      },
+      {
+        id: 'motion-fabrica-da-mamae-noel',
+        title: 'Lançamento Fábrica da Mamãe Noel',
+        client: 'LogiTrack Sistemas · Logística',
+        category: 'Motion Design & Vídeo',
+        year: '2026',
+        kpi: '2x mais reuniões agendadas',
+        coverUrl: 'https://youtu.be/oseF1i8ScIs?si=M8mshrPuLRvf9q_Y',
+        gallery: ['https://youtu.be/oseF1i8ScIs?si=M8mshrPuLRvf9q_Y'],
+        theme: 'corporate',
+        summary: 'Oficina de decoração de bolos e cookies natalinos para crianças e suas famílias.',
+        challenge: '',
+        solution: '',
+        deliverables: [
+          'Roteiro visual e animação com foco em engajamento',
+          'Geração de imagens, vídeos, trilha e efeitos sonoros'
+        ]
+      },
+      {
+        id: 'motion-mundo-dos-panetones-boavista',
+        title: 'Lançamento da Loja Mundo dos Panetones no Shopping Boa Vista',
+        client: 'LogiTrack Sistemas · Logística',
+        category: 'Motion Design & Vídeo',
+        year: '2026',
+        kpi: '2x mais reuniões agendadas',
+        coverUrl: 'https://youtu.be/-FwwcSbf6D0?si=vnJE6qmMP6j5TUW7',
+        gallery: ['https://youtu.be/-FwwcSbf6D0?si=vnJE6qmMP6j5TUW7'],
+        theme: 'corporate',
+        summary: 'Motion para a abertura da loja natalina Mundo dos Panetones no Shopping Boa Vista.',
+        challenge: '',
+        solution: '',
+        deliverables: [
+          'Roteiro visual e animação com foco em engajamento',
+          'Geração de imagens, vídeos, trilha e efeitos sonoros'
+        ]
+      },
+      {
+        id: 'motion-mundo-dos-panetones-patteo',
+        title: 'Lançamento da Loja Mundo dos Panetones no Shopping Patteo',
+        client: 'LogiTrack Sistemas · Logística',
+        category: 'Motion Design & Vídeo',
+        year: '2026',
+        kpi: '2x mais reuniões agendadas',
+        coverUrl: 'https://youtu.be/lSRoRyNVWKg?si=oqasZjEO5b8es779',
+        gallery: ['https://youtu.be/lSRoRyNVWKg?si=oqasZjEO5b8es779'],
+        theme: 'corporate',
+        summary: 'Motion para a abertura da loja natalina Mundo dos Panetones no Shopping Patteo.',
+        challenge: '',
+        solution: '',
+        deliverables: [
+          'Roteiro visual e animação com foco em engajamento',
+          'Geração de imagens, vídeos, trilha e efeitos sonoros'
+        ]
+      },
+      {
+        id: 'adepe60',
+        title: 'ADEPE 60 anos',
+        client: 'LogiTrack Sistemas · Logística',
+        category: 'Eventos & Sinalização',
+        year: '2026',
+        kpi: '2x mais reuniões agendadas',
+        coverUrl: 'eventos/adepe60/adepe60-01.png',
+        gallery: ['eventos/adepe60/adepe60-01.png', 'eventos/adepe60/adepe60-02.png', 'eventos/adepe60/adepe60-03.png', 'eventos/adepe60/adepe60-04.png', 'eventos/adepe60/adepe60-05.png'],
+        theme: 'corporate',
+        summary: 'Aniversário de 60 anos da ADEPE - Agência de Desenvolvimento Econômico de Pernambuco e lançamento do programa InvestPE, programa de atração de investimentos para o estado.',
+        challenge: '',
+        solution: '',
+        deliverables: [
+          'Sinalização e Wayfinding do evento',
+          'Criação de apresentações',
+          'Planejamento e execução das atrações cenográficas do evento'
+        ]
+      },
+      {
+        id: 'webinar-marketing-trends-2026',
+        title: 'Webinar: Marketing Trends 2026 (Buzzmonitor)',
+        client: 'LogiTrack Sistemas · Logística',
+        category: 'Sites & Apps (UX)',
+        year: '2026',
+        kpi: '2x mais reuniões agendadas',
+        coverUrl: 'ux-ui/webinar-marketing-trends-2026/webinar-marketing-trends-2026-00.png',
+        gallery: ['ux-ui/webinar-marketing-trends-2026/webinar-marketing-trends-2026-00.png', 'ux-ui/webinar-marketing-trends-2026/webinar-marketing-trends-2026-01.png', 'ux-ui/webinar-marketing-trends-2026/webinar-marketing-trends-2026-02.png', 'ux-ui/webinar-marketing-trends-2026/webinar-marketing-trends-2026-03.png', 'ux-ui/webinar-marketing-trends-2026/webinar-marketing-trends-2026-04.png'],
+        theme: 'corporate',
+        summary: 'Landing page desenvolvida para o webinar de tendências de marketing digital para 2026, promovido pela Buzzmonitor, com foco em estratégias de engajamento e análise de dados.',
+        challenge: '',
+        solution: '',
+        deliverables: [
+          'Landing page responsiva e otimizada para conversão',
+          'Estudo da interface e experiência do usuário (UX)',
+          'Produção dos textos e elementos visuais para o webinar',
+          'Integração com ferramentas de análise e captura de leads'
+        ]
+      },
+      {
+        id: 'mooday-app',
+        title: 'App: Mooday - Saúde mental e performance',
+        client: 'Mooday · Saúde Mental',
+        category: 'Sites & Apps (UX)',
+        year: '2026',
+        kpi: '2x mais reuniões agendadas',
+        coverUrl: 'ux-ui/mooday/mooday-05.png',
+        gallery: ['ux-ui/mooday/mooday-00.png', 'ux-ui/mooday/mooday-01.png', 'ux-ui/mooday/mooday-02.png', 'ux-ui/mooday/mooday-03.png', 'ux-ui/mooday/mooday-04.png', 'ux-ui/mooday/mooday-05.png'],
+        theme: 'corporate',
+        summary: 'Aplicativo desenvolvido para auxiliar usuários a monitorar e melhorar sua saúde mental e performance, oferecendo recursos de acompanhamento, dicas personalizadas e integração com profissionais da área.',
+        challenge: '',
+        solution: '',
+        deliverables: [
+          'Desenvolvimento da interface do usuário (UI) e experiência do usuário (UX)',
+          'Estudo de usabilidade e testes com usuários',
+          'Análise de dados de mercado e métricas de engajamento'
+        ],
+      },    
+      {
+        id: 'social-media-codrev',
+        title: 'Design de Social Media: CODREV - Estúdio de Softwares',
+        client: 'CODREV · Estúdio de Softwares',
+        category: 'Social Media & Conteúdo',
+        year: '2025',
+        kpi: '2x mais reuniões agendadas',
+        coverUrl: 'social-media/codrev-socialmedia/codrev-socialmedia-03.png',
+        gallery: ['social-media/codrev-socialmedia/codrev-socialmedia-01.png', 'social-media/codrev-socialmedia/codrev-socialmedia-02.png', 'social-media/codrev-socialmedia/codrev-socialmedia-03.png'],
+        theme: 'corporate',
+        summary: 'Criação de calendário editorial, copywriting e design de postagens para redes sociais, com foco em engajamento e fortalecimento da marca CODREV - Estúdio de Softwares.',
+        challenge: '',
+        solution: '',
+        deliverables: [
+          'Criação de Calendário Editorial e Estratégia de Conteúdo',
+          'Elaboração de textos persuasivos e copywriting para postagens',
+          'Design de postagens e elementos visuais para redes sociais, incluindo imagens, vídeos e animações',
+          'Análise de métricas e desempenho das postagens para otimização contínua'
+        ]
+      },
+      {
+        id: 'palazo-italia',
+        title: 'Nova sede do Centro de Artesanato de Pernambuco',
+        client: 'LogiTrack Sistemas · Logística',
+        category: 'Eventos & Sinalização',
+        year: '2026',
+        kpi: '2x mais reuniões agendadas',
+        coverUrl: 'eventos/palazo-italia/palazo-italia-00.jpeg',
+        gallery: ['eventos/palazo-italia/palazo-italia-01.jpeg', 'eventos/palazo-italia/palazo-italia-02.jpeg', 'eventos/palazo-italia/palazo-italia-03.jpeg', 'eventos/palazo-italia/palazo-italia-04.jpeg', 'eventos/palazo-italia/palazo-italia-05.jpeg'],
+        theme: 'corporate',
+        summary: 'Projeto de sinalização e wayfinding para a nova sede do Centro de Artesanato de Pernambuco, localizada no Palazo Italia em Recife. O projeto envolveu um estudo completo de experiência física dos usuários no ambiente onde mapeamos fluxos e disposição dos ítens e elementos da loja com foco em facilitar a circulação de visitantes e melhorar a experiência de pessoas de diversas culturas.',
+        challenge: '',
+        solution: '',
+        deliverables: [
+          'Sinalização e Wayfinding do evento',
+          'Criação da identidade visual das sinalizações e elementos gráficos do espaço',
+          'Planejamento e execução da cenográficas do ambiente',
+          'Estudo de experiência do usuário (UX) e análise de fluxo de visitantes'
+        ]
+      },
+      {
+        id: 'sao-joao-gomes',
+        title: 'São João Gomes - Festa Junina e de Artesanato em São Paulo',
+        client: 'LogiTrack Sistemas · Logística',
+        category: 'Eventos & Sinalização',
+        year: '2026',
+        kpi: '2x mais reuniões agendadas',
+        coverUrl: 'eventos/sao-joao-gomes/sao-joao-gomes-00.jpeg',
+        gallery: ['eventos/sao-joao-gomes/sao-joao-gomes-01.jpeg', 'eventos/sao-joao-gomes/sao-joao-gomes-02.jpeg', 'eventos/sao-joao-gomes/sao-joao-gomes-03.jpeg', 'eventos/sao-joao-gomes/sao-joao-gomes-04.jpeg'],
+        theme: 'corporate',
+        summary: 'Evento de prévia da Fenearte, realizado em São Paulo, com foco em promover a cultura nordestina e o artesanato local. O projeto envolveu a criação de sinalização e wayfinding para o evento, além de apresentações visuais e planejamento das atrações cenográficas.',
+        challenge: '',
+        solution: '',
+        deliverables: [
+          'Sinalização e Wayfinding do evento',
+          'Criação de apresentações',
+          'Planejamento e execução das atrações cenográficas do evento'
+        ]
+      },
+    ];
+
+    const CATEGORIES = [
+      'Todos',
+      'Marca & Identidade',
+      'Sites & Apps (UX)',
+      'Eventos & Sinalização',
+      'Motion Design & Vídeo',
+      'Social Media & Conteúdo'
+    ];
+
+    // State
+    let projects = [...INITIAL_PROJECTS];
+    let currentCategory = 'Todos';
+    let searchQuery = '';
+    let activeModalProjectId = null;
+    let activeLightboxSlides = [];
+    let currentLightboxIndex = 0;
+
+    // ---------------------------------------------------------
+    // 2. HIGH-DEFINITION EDITORIAL COVER ARTWORKS (TEXT-FREE)
+    // ---------------------------------------------------------
+    function renderProceduralArtwork(theme) {
+      if (theme === 'realestate') {
+        return `
+          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="bg-re" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E1D24"/>
+                <stop offset="100%" stop-color="#0E0E12"/>
+              </linearGradient>
+              <linearGradient id="stone-re" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E7E3DC"/>
+                <stop offset="100%" stop-color="#C8C1B6"/>
+              </linearGradient>
+              <radialGradient id="glow-re" cx="0.75" cy="0.25" r="0.6">
+                <stop offset="0%" stop-color="#C7B9FF" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#C7B9FF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#bg-re)"/>
+            <rect width="800" height="500" fill="url(#glow-re)"/>
+            <rect x="145" y="65" width="235" height="370" rx="22" fill="url(#stone-re)"/>
+            <rect x="175" y="98" width="175" height="175" rx="14" fill="#18181D"/>
+            <circle cx="262" cy="185" r="46" fill="none" stroke="#C7B9FF" stroke-width="10"/>
+            <circle cx="262" cy="185" r="14" fill="#C6F662"/>
+            <rect x="175" y="302" width="118" height="10" rx="5" fill="#18181D" fill-opacity="0.75"/>
+            <rect x="175" y="324" width="152" height="8" rx="4" fill="#18181D" fill-opacity="0.35"/>
+            <rect x="175" y="366" width="88" height="28" rx="14" fill="#18181D"/>
+            <rect x="424" y="118" width="232" height="295" rx="22" fill="#16161B" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+            <rect x="452" y="146" width="176" height="132" rx="14" fill="#25232E"/>
+            <path d="M 452 248 L 516 196 L 564 232 L 596 206 L 628 248 L 628 278 L 452 278 Z" fill="#C7B9FF" fill-opacity="0.55"/>
+            <circle cx="590" cy="176" r="14" fill="#C6F662"/>
+            <rect x="452" y="304" width="110" height="10" rx="5" fill="#F5F5F7" fill-opacity="0.8"/>
+            <rect x="452" y="326" width="148" height="8" rx="4" fill="#9A9AA2" fill-opacity="0.35"/>
+            <rect x="452" y="362" width="64" height="18" rx="9" fill="#C7B9FF" fill-opacity="0.25"/>
+          </svg>
+        `;
+      }
+
+      if (theme === 'digital') {
+        return `
+          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="bg-dig" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#171922"/>
+                <stop offset="100%" stop-color="#0B0C10"/>
+              </linearGradient>
+              <radialGradient id="glow-dig" cx="0.3" cy="0.2" r="0.7">
+                <stop offset="0%" stop-color="#C7B9FF" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#C7B9FF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#bg-dig)"/>
+            <rect width="800" height="500" fill="url(#glow-dig)"/>
+            <rect x="105" y="64" width="590" height="372" rx="24" fill="#13151C" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+            <circle cx="140" cy="94" r="5" fill="#C7B9FF"/>
+            <circle cx="158" cy="94" r="5" fill="#2E3342"/>
+            <circle cx="176" cy="94" r="5" fill="#2E3342"/>
+            <line x1="105" y1="120" x2="695" y2="120" stroke="#FFFFFF" stroke-opacity="0.06"/>
+            <rect x="132" y="144" width="136" height="264" rx="16" fill="#0E1016"/>
+            <rect x="150" y="166" width="84" height="12" rx="6" fill="#C7B9FF"/>
+            <rect x="150" y="198" width="96" height="9" rx="4.5" fill="#9A9AA2" fill-opacity="0.3"/>
+            <rect x="150" y="222" width="76" height="9" rx="4.5" fill="#9A9AA2" fill-opacity="0.22"/>
+            <rect x="150" y="246" width="90" height="9" rx="4.5" fill="#9A9AA2" fill-opacity="0.22"/>
+            <rect x="150" y="362" width="100" height="26" rx="13" fill="#C6F662"/>
+            <rect x="288" y="144" width="184" height="122" rx="16" fill="#1A1D27" stroke="#FFFFFF" stroke-opacity="0.06"/>
+            <circle cx="332" cy="186" r="18" fill="#C7B9FF" fill-opacity="0.2"/>
+            <circle cx="332" cy="186" r="7" fill="#C7B9FF"/>
+            <rect x="314" y="222" width="114" height="10" rx="5" fill="#F5F5F7" fill-opacity="0.8"/>
+            <rect x="314" y="240" width="76" height="8" rx="4" fill="#9A9AA2" fill-opacity="0.35"/>
+            <rect x="488" y="144" width="180" height="122" rx="16" fill="#C7B9FF"/>
+            <rect x="512" y="170" width="64" height="22" rx="11" fill="#C6F662"/>
+            <rect x="512" y="208" width="116" height="12" rx="6" fill="#0A0A0C" fill-opacity="0.85"/>
+            <rect x="512" y="228" width="84" height="9" rx="4.5" fill="#0A0A0C" fill-opacity="0.45"/>
+            <rect x="288" y="284" width="380" height="124" rx="16" fill="#1A1D27" stroke="#FFFFFF" stroke-opacity="0.06"/>
+            <path d="M 318 378 Q 385 316, 462 352 T 636 312" fill="none" stroke="#C6F662" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="636" cy="312" r="6" fill="#C6F662"/>
+          </svg>
+        `;
+      }
+
+      if (theme === 'signage') {
+        return `
+          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="bg-sig" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#201E24"/>
+                <stop offset="100%" stop-color="#0E0D11"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#bg-sig)"/>
+            <rect x="0" y="388" width="800" height="112" fill="#09090C"/>
+            <rect x="168" y="56" width="186" height="368" rx="26" fill="#18171D" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+            <rect x="194" y="84" width="134" height="68" rx="16" fill="#C7B9FF"/>
+            <path d="M 262 106 L 280 118 L 262 130 M 240 118 L 278 118" fill="none" stroke="#0A0A0C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="194" y="178" width="104" height="11" rx="5.5" fill="#F5F5F7" fill-opacity="0.9"/>
+            <rect x="194" y="200" width="128" height="8" rx="4" fill="#9A9AA2" fill-opacity="0.35"/>
+            <rect x="194" y="242" width="92" height="11" rx="5.5" fill="#F5F5F7" fill-opacity="0.75"/>
+            <rect x="194" y="264" width="118" height="8" rx="4" fill="#9A9AA2" fill-opacity="0.3"/>
+            <circle cx="212" cy="364" r="16" fill="#C6F662"/>
+            <rect x="404" y="102" width="256" height="96" rx="20" fill="#18171D" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+            <circle cx="452" cy="150" r="20" fill="#C6F662"/>
+            <rect x="492" y="136" width="132" height="11" rx="5.5" fill="#F5F5F7" fill-opacity="0.85"/>
+            <rect x="492" y="158" width="92" height="8" rx="4" fill="#9A9AA2" fill-opacity="0.35"/>
+            <rect x="404" y="224" width="256" height="96" rx="20" fill="#18171D" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+            <circle cx="452" cy="272" r="20" fill="#C7B9FF" fill-opacity="0.35"/>
+            <rect x="492" y="258" width="118" height="11" rx="5.5" fill="#F5F5F7" fill-opacity="0.85"/>
+            <rect x="492" y="280" width="104" height="8" rx="4" fill="#9A9AA2" fill-opacity="0.35"/>
+          </svg>
+        `;
+      }
+
+      if (theme === 'mobile') {
+        return `
+          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="bg-mob" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#191A22"/>
+                <stop offset="100%" stop-color="#0B0C0F"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#bg-mob)"/>
+            <circle cx="400" cy="250" r="190" fill="#C7B9FF" fill-opacity="0.08"/>
+            <rect x="206" y="54" width="182" height="392" rx="32" fill="#14151B" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+            <rect x="272" y="72" width="50" height="6" rx="3" fill="#2A2D39"/>
+            <rect x="226" y="98" width="142" height="132" rx="18" fill="#C7B9FF"/>
+            <circle cx="262" cy="136" r="16" fill="#0A0A0C"/>
+            <rect x="244" y="172" width="96" height="10" rx="5" fill="#0A0A0C"/>
+            <rect x="244" y="190" width="68" height="8" rx="4" fill="#0A0A0C" fill-opacity="0.5"/>
+            <rect x="226" y="248" width="142" height="68" rx="16" fill="#1D1F28"/>
+            <rect x="244" y="268" width="84" height="9" rx="4.5" fill="#F5F5F7" fill-opacity="0.8"/>
+            <rect x="244" y="286" width="104" height="8" rx="4" fill="#9A9AA2" fill-opacity="0.35"/>
+            <rect x="226" y="334" width="142" height="68" rx="16" fill="#1D1F28"/>
+            <rect x="244" y="362" width="76" height="16" rx="8" fill="#C6F662"/>
+            <rect x="414" y="84" width="182" height="362" rx="32" fill="#14151B" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+            <rect x="434" y="114" width="142" height="92" rx="16" fill="#1D1F28"/>
+            <circle cx="505" cy="160" r="24" fill="none" stroke="#C6F662" stroke-width="7" stroke-dasharray="110 150" stroke-linecap="round"/>
+            <rect x="434" y="224" width="142" height="186" rx="16" fill="#1D1F28"/>
+            <rect x="454" y="248" width="92" height="10" rx="5" fill="#F5F5F7" fill-opacity="0.8"/>
+            <rect x="454" y="272" width="102" height="8" rx="4" fill="#9A9AA2" fill-opacity="0.35"/>
+            <rect x="454" y="346" width="102" height="36" rx="18" fill="#C7B9FF"/>
+          </svg>
+        `;
+      }
+
+      if (theme === 'brandbook') {
+        return `
+          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <rect width="800" height="500" fill="#141418"/>
+            <rect x="130" y="76" width="540" height="348" rx="22" fill="#1D1D23" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+            <line x1="400" y1="76" x2="400" y2="424" stroke="#0A0A0C" stroke-width="3"/>
+            <rect x="164" y="110" width="202" height="280" rx="16" fill="#F5F5F7"/>
+            <circle cx="265" cy="216" r="44" fill="#141418"/>
+            <circle cx="281" cy="200" r="12" fill="#C6F662"/>
+            <rect x="210" y="294" width="110" height="10" rx="5" fill="#141418"/>
+            <rect x="226" y="314" width="78" height="8" rx="4" fill="#141418" fill-opacity="0.4"/>
+            <rect x="434" y="110" width="202" height="84" rx="14" fill="#C7B9FF"/>
+            <rect x="434" y="208" width="95" height="84" rx="14" fill="#C6F662"/>
+            <rect x="541" y="208" width="95" height="84" rx="14" fill="#2A2A33"/>
+            <rect x="434" y="306" width="202" height="84" rx="14" fill="#121216"/>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+          <defs>
+            <linearGradient id="bg-corp" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#171920"/>
+              <stop offset="100%" stop-color="#0B0C0F"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#bg-corp)"/>
+          <rect x="112" y="68" width="576" height="364" rx="24" fill="#14161D" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+          <rect x="152" y="108" width="156" height="16" rx="8" fill="#C6F662"/>
+          <rect x="152" y="138" width="234" height="10" rx="5" fill="#9A9AA2" fill-opacity="0.32"/>
+          <rect x="152" y="298" width="44" height="90" rx="10" fill="#232734"/>
+          <rect x="214" y="256" width="44" height="132" rx="10" fill="#2E3446"/>
+          <rect x="276" y="210" width="44" height="178" rx="10" fill="#C7B9FF" fill-opacity="0.6"/>
+          <rect x="338" y="168" width="44" height="220" rx="10" fill="#C7B9FF"/>
+          <rect x="424" y="108" width="224" height="280" rx="20" fill="#1C1F29" stroke="#FFFFFF" stroke-opacity="0.08"/>
+          <circle cx="536" cy="220" r="38" fill="#C6F662" fill-opacity="0.18" stroke="#C6F662" stroke-width="2"/>
+          <polygon points="528,205 554,220 528,235" fill="#C6F662"/>
+          <rect x="466" y="294" width="140" height="10" rx="5" fill="#F5F5F7" fill-opacity="0.8"/>
+          <rect x="488" y="316" width="96" height="8" rx="4" fill="#9A9AA2" fill-opacity="0.35"/>
+        </svg>
+      `;
+    }
+
+    function renderProjectCover(project) {
+      if (project.coverUrl && project.coverUrl.trim() !== '') {
+        const ytMatch = project.coverUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+        if (ytMatch) {
+          const ytId = ytMatch[1];
+          return `
+            <div class="relative w-full h-full bg-obsidian">
+              <img 
+                src="https://i.ytimg.com/vi/${ytId}/hqdefault.jpg" 
+                alt="${project.title}" 
+                loading="lazy"
+                onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='block';"
+                class="w-full h-full object-cover"
+              />
+              <span class="pointer-events-none absolute top-4 right-4 px-2.5 py-1 rounded-full bg-obsidian/75 backdrop-blur-md hairline text-[10px] font-medium text-crisp/90">
+                ▶ Vídeo
+              </span>
+            </div>
+            <div style="display:none;" class="w-full h-full">
+              ${renderProceduralArtwork(project.theme || 'digital')}
+            </div>
+          `;
+        }
+        const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(project.coverUrl);
+        if (isVideo) {
+          return `
+            <div class="relative w-full h-full bg-obsidian" onmouseenter="const v=this.querySelector('video'); if(v) v.play().catch(()=>{});" onmouseleave="const v=this.querySelector('video'); if(v){ v.pause(); }">
+              <video 
+                data-src="${project.coverUrl}#t=0.1" 
+                preload="none"
+                loop 
+                muted 
+                playsinline 
+                onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='block';"
+                class="lazy-cover-video w-full h-full object-cover"
+              ></video>
+              <span class="pointer-events-none absolute top-4 right-4 px-2.5 py-1 rounded-full bg-obsidian/75 backdrop-blur-md hairline text-[10px] font-medium text-crisp/90">
+                ▶ Vídeo
+              </span>
+            </div>
+            <div style="display:none;" class="w-full h-full">
+              ${renderProceduralArtwork(project.theme || 'digital')}
+            </div>
+          `;
+        }
+        return `
+          <img 
+            src="${project.coverUrl}" 
+            alt="${project.title}" 
+            loading="lazy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            class="w-full h-full object-cover"
+          />
+          <div style="display:none;" class="w-full h-full">
+            ${renderProceduralArtwork(project.theme || 'digital')}
+          </div>
+        `;
+      }
+      return renderProceduralArtwork(project.theme || 'digital');
+    }
+
+    // ---------------------------------------------------------
+    // 3. CMS FILTER TABS & SEARCH
+    // ---------------------------------------------------------
+    function renderFilterTabs() {
+      const container = document.getElementById('cms-filter-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'Todos'
+          ? projects.length
+          : projects.filter(p => p.category === cat).length;
+
+        const isActive = currentCategory === cat;
+
+        return `
+          <button 
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-all cursor-pointer tabular-nums ${
+              isActive
+                ? 'bg-crisp text-obsidian font-semibold shadow-sm'
+                : 'bg-surface hairline text-silver hover:border-white/25 hover:text-crisp'
+            }">
+            ${cat} <span class="${isActive ? 'text-obsidian/70' : 'text-muted'} ml-0.5">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(category) {
+      currentCategory = category;
+      renderFilterTabs();
+      renderProjectsGrid();
+    }
+
+    function handleSearch(value) {
+      searchQuery = value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderProjectsGrid();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      handleSearch('');
+      input.focus();
+    }
+
+    function resetAllFilters(e) {
+      if (e) e.preventDefault();
+      currentCategory = 'Todos';
+      searchQuery = '';
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderFilterTabs();
+      renderProjectsGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------------------------------------------------------
+    // 4. 2-COLUMN ROUNDED BENTO PROJECT GRID
+    // ---------------------------------------------------------
+    function getFilteredProjects() {
+      return projects.filter(p => {
+        const matchesCat = currentCategory === 'Todos' || p.category === currentCategory;
+        const matchesSearch = !searchQuery ||
+          p.title.toLowerCase().includes(searchQuery) ||
+          p.client.toLowerCase().includes(searchQuery) ||
+          p.summary.toLowerCase().includes(searchQuery) ||
+          p.kpi.toLowerCase().includes(searchQuery) ||
+          p.category.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+    }
+
+    function renderProjectsGrid() {
+      const grid = document.getElementById('projects-grid');
+      const emptyState = document.getElementById('empty-state');
+      const filtered = getFilteredProjects();
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((project, index) => `
+        <article 
+          onclick="openCaseModal('${project.id}')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('${project.id}');}"
+          tabindex="0"
+          role="button"
+          aria-label="Abrir projeto: ${project.title}"
+          style="animation-delay: ${index * 45}ms"
+          class="animate-card opacity-0 group relative aspect-[16/10] w-full rounded-bento overflow-hidden bg-surface hairline cursor-pointer focus:outline-none focus:ring-2 focus:ring-lavender/70">
+          
+          <div class="w-full h-full transition-all duration-500 ease-smooth group-hover:scale-[1.03] group-hover:blur-[6px] group-focus-visible:scale-[1.03] group-focus-visible:blur-[6px]">
+            ${renderProjectCover(project)}
+          </div>
+
+          <div class="absolute inset-0 bg-obsidian/70 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 ease-smooth flex flex-col items-center justify-center p-6 sm:p-10 text-center pointer-events-none">
+            <span class="text-xs font-medium text-lavender/90 tracking-wide mb-2 translate-y-2 group-hover:translate-y-0 transition-transform duration-300 ease-smooth">
+              ${project.category}
+            </span>
+            <h3 class="font-display font-semibold text-xl sm:text-2xl lg:text-[26px] text-crisp tracking-[-0.02em] leading-snug max-w-md translate-y-2 group-hover:translate-y-0 transition-transform duration-300 ease-smooth">
+              ${project.title}
+            </h3>
+          </div>
+
+        </article>
+      `).join('');
+
+      initLazyCoverVideos();
+    }
+
+    function initLazyCoverVideos() {
+      const lazyVideos = document.querySelectorAll('video.lazy-cover-video');
+      if (!('IntersectionObserver' in window)) {
+        lazyVideos.forEach(v => {
+          v.src = v.dataset.src;
+          v.preload = 'metadata';
+        });
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const video = entry.target;
+            if (video.dataset.src && !video.src) {
+              video.src = video.dataset.src;
+              video.preload = 'metadata';
+            }
+            obs.unobserve(video);
+          }
+        });
+      }, { rootMargin: '200px' });
+
+      lazyVideos.forEach(v => observer.observe(v));
+    }
+
+    // ---------------------------------------------------------
+    // 5. EDITORIAL SPLIT PROJECT VIEW & LIGHTBOX
+    // ---------------------------------------------------------
+    function openCaseModal(projectId) {
+      const project = projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      activeModalProjectId = projectId;
+
+      document.getElementById('modal-category').textContent = project.category;
+      document.getElementById('modal-year').textContent = project.year;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-challenge').textContent = project.challenge || project.summary;
+      document.getElementById('modal-solution').textContent = project.solution || 'Solução projetada com foco em clareza de comunicação e resultados comerciais.';
+
+      const deliverables = project.deliverables || [
+        'Planejamento estratégico e visual',
+        'Design completo e arquivos finais',
+        'Acompanhamento de implantação'
+      ];
+
+      document.getElementById('modal-deliverables').innerHTML = deliverables.map(item => `
+        <li class="flex items-start gap-2">
+          <span class="text-limeBadge font-bold">•</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      if (project.gallery && project.gallery.length > 0) {
+        activeLightboxSlides = project.gallery.map((mediaUrl, idx) => {
+          const ytMatch = mediaUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+          if (ytMatch) {
+            const ytId = ytMatch[1];
+            const isShort = /\/shorts\//i.test(mediaUrl);
+            return {
+              type: 'youtube',
+              isShort,
+              url: `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&modestbranding=1&rel=0&playsinline=1`,
+              lightboxUrl: `https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&rel=0&playsinline=1`,
+              alt: `${project.title} — Vídeo ${idx + 1}`
+            };
+          }
+          const vimeoMatch = mediaUrl.match(/(?:vimeo\.com\/(?:video\/)?)(\d+)(?:\/([a-zA-Z0-9]+))?/i);
+          if (vimeoMatch) {
+            const hashParam = vimeoMatch[2] ? `&h=${vimeoMatch[2]}` : '';
+            return {
+              type: 'vimeo',
+              url: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&loop=1&muted=1&autopause=0&title=0&byline=0&portrait=0${hashParam}`,
+              lightboxUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&loop=1&title=0&byline=0&portrait=0${hashParam}`,
+              alt: `${project.title} — Vídeo ${idx + 1}`
+            };
+          }
+          const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(mediaUrl);
+          return {
+            type: isVideo ? 'video' : 'image',
+            url: mediaUrl,
+            alt: `${project.title} — Mídia ${idx + 1}`
+          };
+        });
+      } else {
+        const secondaryThemes = {
+          realestate: ['brandbook', 'signage'],
+          digital: ['mobile', 'corporate'],
+          signage: ['realestate', 'brandbook'],
+          corporate: ['digital', 'brandbook'],
+          brandbook: ['realestate', 'corporate'],
+          mobile: ['digital', 'corporate']
+        };
+        const extras = secondaryThemes[project.theme] || ['brandbook', 'digital'];
+
+        activeLightboxSlides = [
+          { type: 'cover', project },
+          { type: 'theme', theme: extras[0] },
+          { type: 'theme', theme: extras[1] }
+        ];
+      }
+
+      const galleryStream = document.getElementById('modal-gallery-stream');
+      galleryStream.innerHTML = activeLightboxSlides.map((slide, idx) => {
+        let innerHtml = '';
+        if (slide.type === 'youtube') {
+          innerHtml = `<div class="w-full ${slide.isShort ? 'aspect-[9/16] max-w-md mx-auto' : 'aspect-video'} bg-obsidian relative overflow-hidden pointer-events-none"><iframe src="${slide.url}" referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" loading="lazy"></iframe></div>`;
+        } else if (slide.type === 'vimeo') {
+          innerHtml = `<div class="w-full aspect-video bg-obsidian relative overflow-hidden pointer-events-none"><iframe src="${slide.url}" class="w-full h-full border-0" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div>`;
+        } else if (slide.type === 'video') {
+          innerHtml = `<video src="${slide.url}" preload="auto" autoplay loop muted playsinline class="w-full h-auto block object-cover bg-obsidian"></video>`;
+        } else if (slide.type === 'image') {
+          innerHtml = `<img src="${slide.url}" alt="${slide.alt}" loading="lazy" class="w-full h-auto block object-cover transition-transform duration-500 ease-smooth group-hover:scale-[1.02]" />`;
+        } else {
+          innerHtml = `<div class="w-full aspect-[16/10] transition-transform duration-500 ease-smooth group-hover:scale-[1.02]">${slide.type === 'cover' ? renderProjectCover(slide.project) : renderProceduralArtwork(slide.theme)}</div>`;
+        }
+
+        return `
+          <figure 
+            onclick="openLightbox(${idx})"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${idx});}"
+            aria-label="Ampliar mídia ${idx + 1}"
+            class="group relative w-full rounded-bento overflow-hidden bg-surface hairline cursor-zoom-in">
+            ${innerHtml}
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 absolute bottom-4 right-4 px-3 py-1.5 rounded-full bg-obsidian/80 backdrop-blur-md hairline text-[11px] font-medium text-crisp">
+              ${(slide.type === 'vimeo' || slide.type === 'youtube') ? 'Abrir no modo teatro ⤢' : 'Expandir tamanho original ⤢'}
+            </span>
+          </figure>
+        `;
+      }).join('');
+
+      const pageView = document.getElementById('project-page-view');
+      pageView.classList.remove('hidden');
+      pageView.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openLightbox(index) {
+      if (!activeLightboxSlides.length) return;
+      currentLightboxIndex = index;
+      renderLightboxSlide();
+      document.getElementById('image-lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      const container = document.getElementById('lightbox-content');
+      if (container) container.innerHTML = '';
+      document.getElementById('image-lightbox').classList.add('hidden');
+    }
+
+    function navigateLightbox(step) {
+      if (!activeLightboxSlides.length) return;
+      currentLightboxIndex = (currentLightboxIndex + step + activeLightboxSlides.length) % activeLightboxSlides.length;
+      renderLightboxSlide();
+    }
+
+    function toggleLightboxFullSize(imgEl) {
+      const isExpanded = imgEl.dataset.zoomed === 'true';
+      if (!isExpanded) {
+        imgEl.dataset.zoomed = 'true';
+        imgEl.classList.remove('max-w-full', 'max-h-[86vh]', 'object-contain', 'cursor-zoom-in');
+        imgEl.classList.add('max-w-none', 'w-auto', 'h-auto', 'cursor-zoom-out');
+      } else {
+        imgEl.dataset.zoomed = 'false';
+        imgEl.classList.remove('max-w-none', 'w-auto', 'h-auto', 'cursor-zoom-out');
+        imgEl.classList.add('max-w-full', 'max-h-[86vh]', 'object-contain', 'cursor-zoom-in');
+      }
+    }
+
+    function renderLightboxSlide() {
+      const slide = activeLightboxSlides[currentLightboxIndex];
+      const container = document.getElementById('lightbox-content');
+      const counter = document.getElementById('lightbox-counter');
+
+      counter.textContent = `${currentLightboxIndex + 1} / ${activeLightboxSlides.length}`;
+
+      if (slide.type === 'youtube') {
+        container.innerHTML = `<div class="w-full ${slide.isShort ? 'aspect-[9/16] max-h-[86vh] max-w-md mx-auto' : 'aspect-video max-h-[86vh]'} bg-obsidian"><iframe src="${slide.lightboxUrl || slide.url}" referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+      } else if (slide.type === 'vimeo') {
+        container.innerHTML = `<div class="w-full aspect-video max-h-[86vh] bg-obsidian"><iframe src="${slide.lightboxUrl || slide.url}" class="w-full h-full border-0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+      } else if (slide.type === 'video') {
+        container.innerHTML = `<video src="${slide.url}" preload="auto" controls autoplay loop playsinline class="w-full max-h-[86vh] object-contain block bg-obsidian"></video>`;
+      } else if (slide.type === 'image') {
+        container.innerHTML = `<img src="${slide.url}" alt="${slide.alt}" data-zoomed="false" onclick="toggleLightboxFullSize(this)" title="Clique para alternar entre ajustar à tela e tamanho 100% original" class="max-w-full max-h-[86vh] object-contain block cursor-zoom-in transition-all" />`;
+      } else {
+        container.innerHTML = `<div class="w-full aspect-[16/10]">${slide.type === 'cover' ? renderProjectCover(slide.project) : renderProceduralArtwork(slide.theme)}</div>`;
+      }
+    }
+
+    function closeCaseModal() {
+      closeLightbox();
+      const galleryStream = document.getElementById('modal-gallery-stream');
+      if (galleryStream) {
+        galleryStream.querySelectorAll('video').forEach(v => {
+          v.pause();
+          v.removeAttribute('src');
+          v.load();
+        });
+        galleryStream.innerHTML = '';
+      }
+      document.getElementById('project-page-view').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function navigateModalProject(step) {
+      const list = getFilteredProjects();
+      if (list.length === 0) return;
+
+      const idx = list.findIndex(p => p.id === activeModalProjectId);
+      const nextIdx = (idx + step + list.length) % list.length;
+      openCaseModal(list[nextIdx].id);
+    }
+
+    function inquireAboutCurrentProject() {
+      const project = projects.find(p => p.id === activeModalProjectId);
+      if (project) {
+        openWhatsApp(`Olá Matheus, vi o projeto "${project.title}" no seu portfólio e tenho interesse em algo similar.`);
+      } else {
+        openWhatsApp('Olá Matheus, vi seu portfólio e tenho interesse em um projeto similar.');
+      }
+    }
+
+    // Keyboard controls: ESC closes Lightbox first, then Project View; Arrows navigate Lightbox
+    document.addEventListener('keydown', (e) => {
+      const lightbox = document.getElementById('image-lightbox');
+      const isLightboxOpen = lightbox && !lightbox.classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (isLightboxOpen) {
+          closeLightbox();
+        } else {
+          closeCaseModal();
+        }
+      } else if (isLightboxOpen && e.key === 'ArrowRight') {
+        navigateLightbox(1);
+      } else if (isLightboxOpen && e.key === 'ArrowLeft') {
+        navigateLightbox(-1);
+      }
+    });
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFilterTabs();
+      renderProjectsGrid();
+    });
+  </script>
+</body>
+</html>
